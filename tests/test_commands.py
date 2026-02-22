@@ -7,6 +7,7 @@ from typer.testing import CliRunner
 
 from nanobot.cli.commands import app
 from nanobot.config.schema import Config
+from nanobot.agent.skills import SkillsLoader
 from nanobot.providers.litellm_provider import LiteLLMProvider
 from nanobot.providers.openai_codex_provider import _strip_model_prefix
 from nanobot.providers.registry import find_by_model
@@ -17,11 +18,12 @@ runner = CliRunner()
 @pytest.fixture
 def mock_paths():
     """Mock config/workspace paths for test isolation."""
-    with patch("nanobot.config.loader.get_config_path") as mock_cp, \
-         patch("nanobot.config.loader.save_config") as mock_sc, \
-         patch("nanobot.config.loader.load_config") as mock_lc, \
-         patch("nanobot.utils.helpers.get_workspace_path") as mock_ws:
-
+    with (
+        patch("nanobot.config.loader.get_config_path") as mock_cp,
+        patch("nanobot.config.loader.save_config") as mock_sc,
+        patch("nanobot.config.loader.load_config") as mock_lc,
+        patch("nanobot.utils.helpers.get_workspace_path") as mock_ws,
+    ):
         base_dir = Path("./test_onboard_data")
         if base_dir.exists():
             shutil.rmtree(base_dir)
@@ -128,3 +130,29 @@ def test_litellm_provider_canonicalizes_github_copilot_hyphen_prefix():
 def test_openai_codex_strip_prefix_supports_hyphen_and_underscore():
     assert _strip_model_prefix("openai-codex/gpt-5.1-codex") == "gpt-5.1-codex"
     assert _strip_model_prefix("openai_codex/gpt-5.1-codex") == "gpt-5.1-codex"
+
+
+def test_pinchtab_skill_is_discoverable_as_builtin(tmp_path):
+    loader = SkillsLoader(workspace=tmp_path)
+
+    names = {skill["name"] for skill in loader.list_skills(filter_unavailable=False)}
+
+    assert "pinchtab" in names
+
+
+def test_pinchtab_docs_links_present():
+    root = Path(__file__).resolve().parents[1]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    skills_readme = (root / "nanobot" / "skills" / "README.md").read_text(encoding="utf-8")
+    smoke_doc = (root / "docs" / "pinchtab-smoke-test.md").read_text(encoding="utf-8")
+    pinchtab_skill = (root / "nanobot" / "skills" / "pinchtab" / "SKILL.md").read_text(
+        encoding="utf-8"
+    )
+
+    assert "Pinchtab Built-in Skill" in readme
+    assert "docs/pinchtab-smoke-test.md" in readme
+    assert "`pinchtab`" in skills_readme
+    assert "Pinchtab Intended Usage" in skills_readme
+    assert "Reachable case" in smoke_doc
+    assert "Docker with token" in pinchtab_skill
+    assert "JSON parsing expectations" in pinchtab_skill

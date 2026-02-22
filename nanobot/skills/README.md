@@ -21,5 +21,23 @@ The skill format and metadata structure follow OpenClaw's conventions to maintai
 | `weather` | Get weather info using wttr.in and Open-Meteo |
 | `summarize` | Summarize URLs, files, and YouTube videos |
 | `tmux` | Remote-control tmux sessions |
+| `pinchtab` | Control a real browser via Pinchtab HTTP API |
 | `clawhub` | Search and install skills from ClawHub registry |
 | `skill-creator` | Create new skills |
+
+## Pinchtab Intended Usage
+
+Use the `pinchtab` skill when tasks require a real browser session and explicit page interactions.
+
+- Navigate to websites and inspect page state via `/snapshot` or `/text`
+- Perform deterministic actions via `/action` using refs from snapshots
+- Extract content in token-efficient mode (`/text`, interactive compact snapshots)
+- Verify outcomes after each action before continuing
+
+Recommended prompt pattern:
+
+```text
+Use the pinchtab skill to open <url>, extract <target info>, and include verification from a follow-up snapshot/text check.
+```
+
+Setup and smoke-test flows are documented in `README.md` and `docs/pinchtab-smoke-test.md`.

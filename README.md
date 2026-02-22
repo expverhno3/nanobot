@@ -150,6 +150,55 @@ nanobot agent
 
 That's it! You have a working AI assistant in 2 minutes.
 
+## 🦀 Pinchtab Built-in Skill
+
+nanobot now includes a built-in `pinchtab` skill for real browser automation through Pinchtab's HTTP API (`/health`, `/tabs`, `/navigate`, `/snapshot`, `/text`, `/action`, `/screenshot`).
+
+### Start Pinchtab
+
+Docker:
+
+```bash
+docker run -d -p 9867:9867 --security-opt seccomp=unconfined pinchtab/pinchtab
+```
+
+Local binary:
+
+```bash
+go install github.com/pinchtab/pinchtab@latest
+pinchtab
+```
+
+### Configure nanobot runtime env
+
+Linux/macOS:
+
+```bash
+export PINCHTAB_BASE_URL="http://127.0.0.1:9867"
+export PINCHTAB_TOKEN=""  # optional, only if Pinchtab runs with BRIDGE_TOKEN
+```
+
+Windows PowerShell:
+
+```powershell
+$env:PINCHTAB_BASE_URL = "http://127.0.0.1:9867"
+$env:PINCHTAB_TOKEN = ""  # optional, only if Pinchtab runs with BRIDGE_TOKEN
+```
+
+If Pinchtab is token-protected, start Pinchtab with `BRIDGE_TOKEN=<secret>` and set `PINCHTAB_TOKEN=<secret>` for nanobot.
+
+### Quick smoke test prompt
+
+Send this to nanobot:
+
+```text
+Use the pinchtab skill to open https://example.com, extract the main text, and report the page title plus first 3 key points.
+```
+
+Detailed manual smoke tests (reachable, unreachable, token-protected, browse-and-extract): `docs/pinchtab-smoke-test.md`.
+
+Security note: Pinchtab can control a real logged-in browser profile. Prefer localhost, use low-risk accounts first, and require explicit confirmation for irreversible actions.
+
 ## 💬 Chat Apps
 
 Connect nanobot to your favorite chat platform.
