@@ -156,3 +156,5 @@ def test_pinchtab_docs_links_present():
     assert "Reachable case" in smoke_doc
     assert "Docker with token" in pinchtab_skill
     assert "JSON parsing expectations" in pinchtab_skill
+    assert "with pinchtab" in pinchtab_skill
+    assert "attempt `/health`" in pinchtab_skill

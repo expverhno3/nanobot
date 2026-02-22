@@ -1,12 +1,18 @@
 ---
 name: pinchtab
-description: Control a real browser through Pinchtab HTTP API for navigation, page inspection, interactions, and extraction tasks. Use for browse-and-act workflows (open pages, click/type/press, read text, and capture screenshots) with a deterministic snapshot -> action -> verify loop.
+description: Control a real browser through Pinchtab HTTP API for navigation, page inspection, interactions, and extraction tasks. Trigger this skill whenever the user asks to browse, click, extract, or interact with a website "with pinchtab" (or explicitly mentions pinchtab/browser automation). On trigger, read this SKILL.md and attempt `/health` before claiming Pinchtab is unavailable.
 metadata: {"nanobot":{"emoji":"🦀","requires":{"bins":["curl"]}}}
 ---
 
 # Pinchtab
 
 Use this skill to drive a real Chrome session through Pinchtab's HTTP API.
+
+## Activation rule
+
+- If the user mentions `pinchtab` (for example: "with pinchtab", "use pinchtab", "browse via pinchtab"), treat this skill as selected.
+- Do not state that Pinchtab is inactive/unavailable until after attempting `GET /health` against `PINCHTAB_BASE_URL`.
+- If `/health` fails, report the concrete error and provide startup commands from this skill.
 
 ## Required configuration
 
