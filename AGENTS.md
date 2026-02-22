@@ -135,7 +135,7 @@ Scheduled task execution.
 **Usage:**
 ```bash
 nanobot cron add --name "daily" --message "Good morning!" --cron "0 9 * * *"
-nanobot cron add --name "hourly" --check-interval 3600
+nanobot cron add --name "hourly" --message "Check status" --every 3600
 ```
 
 ### 6. Heartbeat (`nanobot/heartbeat/`)
@@ -173,8 +173,8 @@ nanobot onboard              # Initialize config & workspace
 nanobot agent -m "Hello!"   # Chat with agent
 nanobot gateway              # Start gateway (channel listener)
 nanobot status               # Show status
-nanobot cron add/list/remove # Manage scheduled tasks
-nanobot provider login       # OAuth login for providers
+nanobot cron add/list/remove/enable/run # Manage scheduled tasks
+nanobot provider list/models/login       # Provider discovery and auth
 nanobot channels login/status # Channel management
 ```
 
@@ -187,9 +187,19 @@ Bundled skills that teach the agent capabilities. Each skill is a directory with
 | `github/` | GitHub operations |
 | `summarize/` | Content summarization |
 | `cron/` | Cron job management |
+| `memory/` | Long-term memory organization and retrieval |
+| `weather/` | Weather lookup via public APIs |
+| `tmux/` | Remote-control tmux sessions |
+| `clawhub/` | Search/install skills from ClawHub |
+| `skill-creator/` | Create new skills |
 
 **Skill Format (`SKILL.md`):**
 ```markdown
+---
+name: "Skill Name"
+description: "What this skill does"
+---
+
 # Skill Name
 
 Instructions for the agent...
